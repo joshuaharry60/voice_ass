@@ -1,0 +1,30 @@
+import speech_recognition as sr
+import pyttsx3
+
+engine = pyttsx3.init()
+def speak(text):
+    engine.say(text)
+    engine.runAndWait()
+def listen():
+    r = sr.Recognizer()
+    with sr.Microphone() as source:
+        print("Listening...")
+        audio = r.listen(source)
+    try:
+        command = r.recognize_google(audio)
+        print(f"You said: {command}")
+        return command
+    except sr.UnknownValueError:
+        print("Sorry, I did not understand that.")
+        return ""
+    except sr.RequestError:
+        print("Sorry, my speech service is down.")
+        return ""
+    speak("How can I assist you?")
+    while True:        command = listen().lower()
+    if "hello" in command:
+            speak("Hello! How can I help you today?")
+    elif "what's your name" in command:
+            speak("I am your assistant. I don't have a name yet.")
+    elif "exit" in command:            speak("Goodbye!")
+    
