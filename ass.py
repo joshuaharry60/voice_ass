@@ -3,6 +3,7 @@ import time
 import  pyttsx3
 import speech_recognition as sr
 from gtts import gTTS
+from datetime import datetime
 
 engine = pyttsx3.init()
 
@@ -21,7 +22,7 @@ def speak(text):
     engine.runAndWait()
 name = input("Enter your name: ")
 speak(f"Nice to meet you, {name}!")
-"""
+""
 def speak(text):
     engine.say(text)
     engine.runAndWait()
@@ -37,3 +38,12 @@ while True:
         break
     else:
         speak("I'm sorry, I didn't understand that.")
+        """
+        
+def speak(text):
+    engine.say(text)
+    engine.runAndWait()
+command = input("you:").lower()
+if "time" in command:
+    current_time = datetime.now().strftime("%H:%M")
+    speak(f"The current time is {current_time}")
